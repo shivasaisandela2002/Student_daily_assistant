@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = '/api';
+// When deployed on Vercel, VITE_API_BASE_URL points to Render backend (e.g., https://your-app.onrender.com/api)
+// When running locally with Vite, it defaults to '/api' which proxy routes to localhost:8000
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 const client = axios.create({
   baseURL: API_BASE_URL,
@@ -8,6 +10,7 @@ const client = axios.create({
     'Content-Type': 'application/json',
   },
 });
+
 
 export const api = {
   // Subjects & Syllabus

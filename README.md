@@ -69,3 +69,34 @@ DATABASE_URL=sqlite:///./student_assistant.db
 GEMINI_API_KEY=your_gemini_api_key_here
 SIMULATION_MODE=false
 ```
+
+---
+
+## ☁️ Cloud Deployment (Render & Vercel)
+
+This application is fully pre-configured for instant cloud deployment using **Render** (Backend) and **Vercel** (Frontend).
+
+### 1️⃣ Backend Deployment on Render (`FastAPI`)
+1. Log in to [Render.com](https://render.com) and click **New + -> Web Service**.
+2. Connect your GitHub repository: `https://github.com/shivasaisandela2002/Student_daily_assistant`
+3. Configure the service:
+   - **Root Directory**: `backend`
+   - **Runtime**: `Python 3`
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+4. Add Environment Variables under **Environment**:
+   - `PYTHON_VERSION`: `3.11.9`
+   - `GEMINI_API_KEY`: Your Google Gemini API Key (`AIza...`)
+   - `SIMULATION_MODE`: `false`
+5. Click **Create Web Service**. Once deployed, copy your backend URL (e.g., `https://student-daily-assistant-backend.onrender.com`).
+
+### 2️⃣ Frontend Deployment on Vercel (`React + Vite`)
+1. Log in to [Vercel.com](https://vercel.com) and click **Add New -> Project**.
+2. Import your GitHub repository: `Student_daily_assistant`
+3. Configure Project:
+   - **Root Directory**: Select `frontend` (or leave root if using root auto-detection)
+   - **Framework Preset**: `Vite`
+4. Under **Environment Variables**, add:
+   - `VITE_API_BASE_URL`: `https://your-render-backend.onrender.com/api` *(Replace with your actual Render URL + `/api`)*
+5. Click **Deploy**. Your B.Tech Student Assistant is now live globally! 🚀
+

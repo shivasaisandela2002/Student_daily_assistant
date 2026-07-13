@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from config import settings
@@ -5,10 +6,10 @@ from database import engine, Base
 from routers import subjects, notes, schedule, analytics
 from seed import seed_db
 
-# Create tables and auto-seed sample B.Tech data on startup
+# Create tables and auto-seed sample B.Tech data safely on startup without wiping existing data
 Base.metadata.create_all(bind=engine)
 try:
-    seed_db()
+    seed_db(force_clean=False)
 except Exception as e:
     print(f"Startup pre-seed note: {e}")
 
@@ -18,10 +19,18 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Configure CORS for React/Vite Frontend
+# Configure CORS for React/Vite Frontend on Vercel, Render, and Localhost
+origins = [
+    settings.FRONTEND_ORIGIN,
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:3000",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.FRONTEND_ORIGIN, "http://localhost:5173", "http://127.0.0.1:5173", "*"],
+    allow_origins=origins,
+    allow_origin_regex=r"https://.*\.vercel\.app|https://.*\.render\.com|https://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -44,4 +53,6 @@ def read_root():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("main:app", host="0.0.0.0", port=settings.BACKEND_PORT, reload=True)
+    port = int(os.environ.get("PORT", settings.BACKEND_PORT))
+    uvicorn.run("main:app", host="0.0.0.0", port=port, reload=True)
+

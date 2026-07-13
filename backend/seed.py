@@ -3,19 +3,20 @@ from datetime import date, datetime, timedelta
 from database import Base, engine, SessionLocal
 from models import User, Subject, Topic, Note, ScheduleItem, SyllabusUpload
 
-def seed_db():
+def seed_db(force_clean: bool = False):
     print("Initialize database tables...")
     Base.metadata.create_all(bind=engine)
 
     db = SessionLocal()
     try:
-        print("Cleaning up any pre-existing subjects, topics, notes, schedules, and uploads for a clean AI Syllabus Studio experience...")
-        db.query(ScheduleItem).delete()
-        db.query(Note).delete()
-        db.query(Topic).delete()
-        db.query(SyllabusUpload).delete()
-        db.query(Subject).delete()
-        db.commit()
+        if force_clean or "--force" in sys.argv:
+            print("Cleaning up any pre-existing subjects, topics, notes, schedules, and uploads for a clean AI Syllabus Studio experience...")
+            db.query(ScheduleItem).delete()
+            db.query(Note).delete()
+            db.query(Topic).delete()
+            db.query(SyllabusUpload).delete()
+            db.query(Subject).delete()
+            db.commit()
 
         # Check if user exists, if not create one
         user = db.query(User).first()
@@ -33,7 +34,7 @@ def seed_db():
         else:
             print(f"User profile '{user.name}' verified.")
 
-        print("Successfully cleaned and pre-seeded database with Student User! No default subjects added so you can upload your exact course syllabus via AI Syllabus Studio.")
+        print("Database verification complete! Student User profile ready.")
 
     except Exception as e:
         print(f"Error seeding database: {e}")
@@ -42,5 +43,6 @@ def seed_db():
         db.close()
 
 if __name__ == "__main__":
-    seed_db()
+    seed_db(force_clean=True)
+
 
