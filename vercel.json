@@ -1,7 +1,7 @@
 {
   "framework": "vite",
   "installCommand": "cd frontend && npm install",
-  "buildCommand": "cd frontend && npm run build && cd .. && rm -rf dist && cp -r frontend/dist dist",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
     {
