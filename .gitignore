@@ -1,0 +1,39 @@
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Python / Virtual Environment
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Environment files
+.env
+.env.local
+*.env
+
+# SQLite / Data / Uploads
+*.db
+*.sqlite
+*.sqlite3
+student_assistant.db
+backend/student_assistant.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
